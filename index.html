@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eguiana: a component workbench for egui</title>
+<meta name="description" content="Eguiana is a component workbench for egui: stories, live controls, accessibility checks, visual tests and design parity in a native app for Linux, macOS and Windows.">
+<link rel="canonical" href="https://eguiana.iasbuilt.com/">
+<meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#061121" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eguiana">
+<meta property="og:title" content="Eguiana: a component workbench for egui">
+<meta property="og:description" content="Eguiana is a component workbench for egui: stories, live controls, accessibility checks, visual tests and design parity in a native app for Linux, macOS and Windows.">
+<meta property="og:url" content="https://eguiana.iasbuilt.com/">
+<meta property="og:image" content="https://eguiana.iasbuilt.com/assets/og/eguiana-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eguiana logo with the line: a component workbench for egui">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="manifest" href="./site.webmanifest">
+<link rel="preload" href="./assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./assets/css/fonts.css">
+<link rel="stylesheet" href="./assets/tokens/eguiana-tokens.css">
+<link rel="stylesheet" href="./assets/css/site.css">
+<script>try{var t=localStorage.getItem("eg-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+<div class="wrap">
+<a class="brand" href="./" aria-label="Eguiana home"><svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false"><rect width="16" height="16" rx="3.4" fill="#061121"/><g><path fill="#d6ff19" d="M3 2 9 3 6 5ZM1 6 6 5 4 8ZM1 10 4 8 3 11Z"/><path fill="#14ba55" d="M2.5 13 4 7 6 4 9 3 14 4.5 15 6 15 7 14 8.5 12 9.5 10 14.5Z"/><path fill="#007e7d" d="M2.5 13 6 10 12 9 10 14.5Z"/><path fill="#00e0ca" d="M6 10 14 8.5 10 14.5Z"/><path fill="#87ef32" d="M4 7 9 3 14 4.5 15 6V7L14 8.5 6 10Z"/><path fill="#d6ff19" d="M4 7 9 3 14 4.5 15 6 10 5Z"/><path fill="#44d744" d="M4 7 7 6 9 8 6 10Z"/><path fill="#061121" d="M7 5 10 4 13 5.5 10 7ZM10 8 15 6.75 14.6 7.8Z"/><circle cx="10" cy="5.5" r="1.24" fill="#ffbc00"/><circle cx="10.5" cy="5.5" r=".7" fill="#061121"/></g></svg><svg class="wm" viewBox="511 -10 1445 400" width="104" height="29" aria-hidden="true" focusable="false"><g transform="translate(-40 -109)"><g class="wm-a" fill-rule="evenodd"><path d="M796 378H657C666 419 720 423 738 393L791 399C759 492 601 473 601 362C601 235 811 231 796 378ZM658 342H741C732 299 670 299 658 342Z"/><path d="M959 272H1013V435C1013 549 847 560 821 468L870 458C887 498 963 491 958 429C906 479 811 434 811 358S905 237 959 289ZM866 358A46.5 45.5 0 1 0 959 358A46.5 45.5 0 1 0 866 358Z"/><path d="M1037 272H1093V369C1093 418 1162 418 1162 369V272H1218V369C1218 487 1037 487 1037 369Z"/><path d="M1241 208H1297V252H1241ZM1241 272H1297V453H1241Z"/><g class="wm-b"><path d="M1462 272H1516V453H1462V435C1410 486 1312 450 1312 362S1410 239 1462 290ZM1367 362A47.5 47.5 0 1 0 1462 362A47.5 47.5 0 1 0 1367 362Z"/><path d="M1542 453V272H1595V292C1633 244 1727 264 1727 350V453H1671V352C1671 302 1598 302 1598 352V453Z"/><path transform="translate(430)" d="M1462 272H1516V453H1462V435C1410 486 1312 450 1312 362S1410 239 1462 290ZM1367 362A47.5 47.5 0 1 0 1462 362A47.5 47.5 0 1 0 1367 362Z"/></g></g></g></svg></a>
+<nav class="nav" aria-label="Main">
+<a href="./" aria-current="page">Home</a>
+<a href="./design/">Design</a>
+<a href="./brand/">Brand kit</a>
+<a href="./icons/">Icons</a>
+<a href="./docs/">Docs</a>
+<a class="ext" href="https://github.com/eguiana">GitHub</a>
+</nav>
+<button class="theme-btn" type="button" data-theme-toggle aria-label="Switch theme"><span class="i-moon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></span></button>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap hero">
+<p><span class="chip"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.7 2-5 .3 1.4 1 2.4 2 3 0-3 .5-5.5 1-8z"/></svg> In development · open source</span></p>
+<h1>Every state of every egui widget, in one window.</h1>
+<p class="lead">Eguiana is a component workbench for egui. Write stories for your widgets, then poke at them with live controls, check them for accessibility, test them visually and compare them with the design, all in a native app on Linux, macOS and Windows.</p>
+<div class="ctas"><a class="btn pri" href="./design/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3v18M17 3v18M3 7h18M3 17h18"/></svg> See the app design</a><a class="btn" href="./brand/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9l-.4-1.2a2 2 0 0 1 1.9-2.7h2a4 4 0 0 0 4-4C21 6.7 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="10" cy="7.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="7.5" r="1.1" fill="currentColor" stroke="none"/></svg> Brand kit</a><a class="btn" href="./icons/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l9 9-9 9-9-9z"/><path d="M12 8.5l3.5 3.5-3.5 3.5L8.5 12z"/></svg> Icons</a></div>
+<div class="shot"><img class="only-light" src="./assets/renders/macos-light.png" width="1440" height="900" alt="Eguiana on macOS in the light theme: the story tree on the left, a dialog story on the canvas with grid and rulers, and the Docs panel below."><img class="only-dark" src="./assets/renders/macos-dark.png" width="1440" height="900" alt="Eguiana on macOS in the dark theme: the story tree on the left, a dialog story on the canvas with the measure tool on the Save button, and the Controls panel below."></div>
+</div>
+<section aria-labelledby="f-h"><div class="wrap">
+<div class="sec-h"><h2 id="f-h">What it does</h2><p>Think of it as Storybook for immediate mode. It runs your real egui code, not a web imitation of it, so what you see on the canvas is what ships.</p></div>
+<div class="grid g4"><div class="card"><h3><span class="ic-wrap"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="4" rx="1.5"/><rect x="13" y="17" width="8" height="4" rx="1.5"/><path d="M6.5 8v10a1 1 0 0 0 1 1H13M6.5 12H13"/></svg></span>Stories in a tree</h3><p class="muted">Every state of every widget gets a story. The sidebar groups them by component, shows test and parity status per story, and finds anything with <kbd>/</kbd>.</p></div><div class="card"><h3><span class="ic-wrap"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span>Live controls</h3><p class="muted">Change a story's arguments while it runs: text, enums, numbers, colours, switches. The canvas repaints on the next frame.</p></div><div class="card"><h3><span class="ic-wrap"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>Actions log</h3><p class="muted">Clicks, hovers, focus changes and value edits land in a log with their egui Response, so you can see exactly what a widget reported.</p></div><div class="card"><h3><span class="ic-wrap"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="1.6"/><path d="M5 8.5l7 1.5 7-1.5"/><path d="M12 10v4.5L9 21M12 14.5l3 6.5"/></svg></span>Accessibility checks</h3><p class="muted">Reads the AccessKit tree the story builds, flags missing names and low contrast, and highlights the widget on the canvas.</p></div><div class="card"><h3><span class="ic-wrap"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.2 15h9.6"/></svg></span>Visual and interaction tests</h3><p class="muted">Snapshot every story in both themes and at several scales, then review changes as a 3-up diff and accept a new baseline in one keystroke.</p></div><div class="card"><h3><span class="ic-wrap"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="7.5" height="14" rx="1.5"/><rect x="14" y="5" width="7.5" height="14" rx="1.5"/><path d="M10.8 10.5h2.4M10.8 13.5h2.4"/></svg></span>Design parity</h3><p class="muted">The design bridge ingests a design export, writes a spec, then scores the native render against it and points at the exact Style field that drifted.</p></div><div class="card"><h3><span class="ic-wrap"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 17a9 9 0 1 1 17 0"/><path d="M12 14l4-5"/><circle cx="12" cy="14" r="1.3" fill="currentColor" stroke="none"/></svg></span>Performance</h3><p class="muted">Frame time, layout passes, shapes and texture memory per story, with a 120-frame history so one slow frame stands out.</p></div><div class="card"><h3><span class="ic-wrap"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="9" width="11" height="11" rx="2"/><path d="M18 3v6M15 6h6"/></svg></span>Multi-window and high-DPI</h3><p class="muted">Pop any canvas into its own window on another screen, and render stories at their own pixels per point, separate from the app.</p></div></div>
+</div></section>
+<section class="band" aria-labelledby="s-h"><div class="wrap">
+<div class="sec-h"><h2 id="s-h">A look inside</h2><p>These are design renders of the app, not screenshots of a build yet. The full set, with every panel, state and platform, is on the <a href="./design/">design page</a>.</p></div>
+<div class="grid g2 gallery"><figure><a href="./design/#parity-dark"><div class="shot"><img src="./assets/renders/parity-dark.png" width="1440" height="900" loading="lazy" alt="Parity: the design reference next to the native render, with a score and the mismatches."></div></a><figcaption>Parity: the design reference next to the native render, with a score and the mismatches.</figcaption></figure><figure><a href="./design/#tests-light"><div class="shot"><img src="./assets/renders/tests-light.png" width="1440" height="900" loading="lazy" alt="Tests: a 3-up visual diff, ready to accept as the new baseline."></div></a><figcaption>Tests: a 3-up visual diff, ready to accept as the new baseline.</figcaption></figure><figure><a href="./design/#linux-light"><div class="shot"><img src="./assets/renders/linux-light.png" width="1440" height="900" loading="lazy" alt="Accessibility on Linux: a missing accessible name, highlighted on the canvas."></div></a><figcaption>Accessibility on Linux: a missing accessible name, highlighted on the canvas.</figcaption></figure><figure><a href="./design/#palette-dark"><div class="shot"><img src="./assets/renders/palette-dark.png" width="1440" height="900" loading="lazy" alt="The command palette: every command and story, a few keystrokes away."></div></a><figcaption>The command palette: every command and story, a few keystrokes away.</figcaption></figure></div>
+</div></section>
+<section aria-labelledby="p-h"><div class="wrap">
+<div class="sec-h"><h2 id="p-h">Native on three platforms</h2><p>Built on egui and eframe, so it's one Rust codebase that draws the same pixels everywhere and still behaves like it belongs on each desktop.</p></div>
+<div class="grid g3">
+<div class="card"><h3><span class="ic-wrap"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>macOS</h3><p class="muted">Global menu bar, traffic lights in a unified title bar, <kbd>⌘</kbd> shortcuts, a squircle app icon in an .icns.</p></div>
+<div class="card"><h3><span class="ic-wrap"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6" cy="6.5" r=".75" fill="currentColor" stroke="none"/><circle cx="8.5" cy="6.5" r=".75" fill="currentColor" stroke="none"/></svg></span>Windows</h3><p class="muted">Menu bar in the title bar, caption buttons and Snap layouts, <kbd>Ctrl</kbd> shortcuts, a multi-size .ico.</p></div>
+<div class="card"><h3><span class="ic-wrap"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg></span>Linux</h3><p class="muted">GNOME header bar with a main menu, native decorations on KDE, hicolor icons from 16 to 512 plus SVG.</p></div>
+</div>
+</div></section>
+</main>
+<footer class="site-f">
+<div class="wrap">
+<span><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><rect width="16" height="16" rx="3.4" fill="#061121"/><g><path fill="#d6ff19" d="M3 2 9 3 6 5ZM1 6 6 5 4 8ZM1 10 4 8 3 11Z"/><path fill="#14ba55" d="M2.5 13 4 7 6 4 9 3 14 4.5 15 6 15 7 14 8.5 12 9.5 10 14.5Z"/><path fill="#007e7d" d="M2.5 13 6 10 12 9 10 14.5Z"/><path fill="#00e0ca" d="M6 10 14 8.5 10 14.5Z"/><path fill="#87ef32" d="M4 7 9 3 14 4.5 15 6V7L14 8.5 6 10Z"/><path fill="#d6ff19" d="M4 7 9 3 14 4.5 15 6 10 5Z"/><path fill="#44d744" d="M4 7 7 6 9 8 6 10Z"/><path fill="#061121" d="M7 5 10 4 13 5.5 10 7ZM10 8 15 6.75 14.6 7.8Z"/><circle cx="10" cy="5.5" r="1.24" fill="#ffbc00"/><circle cx="10.5" cy="5.5" r=".7" fill="#061121"/></g></svg></span>
+<span>Eguiana, a component workbench for egui. Site content © 2026 the Eguiana project.</span>
+<nav aria-label="Footer">
+<a href="./design/">Design</a>
+<a href="./brand/">Brand kit</a>
+<a href="./icons/">Icons</a>
+<a href="./docs/">Docs</a>
+<a href="https://github.com/eguiana">GitHub</a>
+<a href="https://github.com/eguiana/eguiana-web">Site source</a>
+</nav>
+</div>
+</footer>
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+<script src="./assets/js/site.js" defer></script>
+</body>
+</html>

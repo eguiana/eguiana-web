@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eguiana design board: First run</title>
+<meta name="viewport" content="width=1440">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<link rel="stylesheet" href="boards.css">
+</head>
+<body>
+<main><div class="bd wall t-dark" style="width:1440px;height:900px"><div class="win mac" style="left:24px;top:24px;width:1392px;height:852px"><div class="tb mac"><div class="lights"><i></i><i></i><i></i></div><div class="grow" style="text-align:center;font-weight:700">Eguiana</div></div><div class="body"><div class="main"><div class="cv" style="display:flex;align-items:center;justify-content:center;background:var(--bg)"><div style="width:760px;display:flex;flex-direction:column;gap:22px"><div style="display:flex;align-items:center;gap:16px"><svg class="ic" width="64" height="64" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3.4" fill="#061121"/><g transform="translate(.43 .105) scale(.01223)"><g>
+  <path fill="#d5fa19" d="M300 181 646 249 435 329ZM170 353 435 324 352 445ZM128 523 354 441 314 570ZM122 689 315 566 292 701ZM122 842 294 696 246 842Z"/>
+  <path fill="#009350" d="M199 984 288 701 309 569 349 443 431 325 642 249 686 229 904 307 1061 348 1113 409 1115 475 1090 557 1021 607 971 630 923 849 823 977 740 1030 701 1113Z"/>
+  <g>
+    <path fill="#00595f" d="M199 984 399 572 971 630 923 849 823 977 740 1030 701 1113Z"/>
+    <polygon fill="#007175" points="857,680 971,630 923,849 823,977"/>
+    <polygon fill="#00c9bf" points="517,794 857,680 823,977 740,1030 701,1113"/>
+    <polygon fill="#00a39c" points="517,794 857,680 644,1017"/>
+    <polygon fill="#00886b" points="428,811 517,794 701,1113"/>
+    <polygon fill="#16b54b" points="199,984 288,701 399,572 429,811"/>
+    <polygon fill="#007941" points="399,572 428,812 517,794 646,668 705,490"/>
+    <polygon fill="#00cbc0" points="517,794 646,668 1090,557 1021,607 857,680 540,835"/>
+  </g>
+  <g>
+    <polygon fill="#55bd28" points="349,443 431,325 642,249 686,229 501,382"/>
+    <polygon fill="#45d33c" points="399,572 501,382 686,229 915,389 705,490 646,668"/>
+    <polygon fill="#32c642" points="645,669 705,490 1090,557"/>
+    <polygon fill="#72f344" points="399,572 554,433 705,490 645,669 500,701"/>
+    <polygon fill="#76e835" points="705,490 915,389 1115,475 1090,557 857,610"/>
+    <polygon fill="#91e92a" points="705,490 749,452 616,353 756,301 1061,348 1115,475 758,530"/>
+    <polygon fill="#004a40" points="758,530 1086,475 1115,475 1108,495"/>
+    <polygon fill="#d5fa19" points="501,382 686,229 904,307 1061,348 1113,409 1115,475 1086,475 1027,379 915,389 756,301"/>
+  </g>
+  <g>
+    <polygon fill="#006337" points="616,353 730,334 915,389 749,452"/>
+    <path fill="#ffc400" d="M740 337A53 53 0 1 0 823 362Z"/>
+    <circle cx="780" cy="378" r="22.5" fill="#020202"/>
+  </g>
+</g></g></svg><div><div class="h1">Welcome to Eguiana</div><div class="muted" style="font-size:15px">Point it at a crate and every story shows up here, live.</div></div></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><div class="card" style="padding:16px;display:flex;flex-direction:column;gap:8px;border-color:var(--focus);outline:2px solid var(--focus)"><span style="color:var(--accent-text)"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 17V7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v1"/><path d="M3 17l2.4-6.1A1.5 1.5 0 0 1 6.8 10H20a1 1 0 0 1 .95 1.3L19 17.6a2 2 0 0 1-1.9 1.4H5a2 2 0 0 1-2-2z"/></svg></span><b style="font-size:15px">Open a project</b><span class="muted">Pick a Cargo workspace. Eguiana finds the crates that have stories.</span><span class="kbd" style="align-self:flex-start">⌘O</span></div><div class="card" style="padding:16px;display:flex;flex-direction:column;gap:8px"><span style="color:var(--accent-text)"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M7 4.8v14.4a.8.8 0 0 0 1.2.7l11.5-7.2a.8.8 0 0 0 0-1.4L8.2 4.1A.8.8 0 0 0 7 4.8z"/></svg></span><b style="font-size:15px">Try the sample</b><span class="muted">A small asset app with 40 stories, tests and a design to compare against.</span><span class="kbd" style="align-self:flex-start">⌘⇧O</span></div></div>
+<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px"><div class="lbl">Add stories to your crate</div><div class="code"><span class="c"># Cargo.toml</span>
+[dev-dependencies]
+eguiana = <span class="s">"0.1"</span>
+
+<span class="c">// stories/button.rs</span>
+<span class="k">#[eguiana::story]</span>
+<span class="k">fn</span> primary(ui: &amp;<span class="k">mut</span> egui::Ui) { ui.button(<span class="s">"Save"</span>); }</div><div class="muted" style="font-size:12px">Illustrative only: the real API is whatever the main repo ships.</div></div>
+<div style="display:flex;align-items:center;gap:10px;font-size:12px" class="muted"><span>Theme</span><div class="seg"><span><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="8" cy="8" r="2.75"/><path d="M8 1.5v1.25M8 13.25v1.25M1.5 8h1.25M13.25 8h1.25M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9"/></svg> Light</span><span class="on"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M13.5 9.75A5.5 5.5 0 1 1 6.25 2.5a4.25 4.25 0 0 0 7.25 7.25z"/></svg> Dark</span><span><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor" stroke="none"/></svg> System</span></div><span class="grow"></span><span class="ctl"><span class="chk on"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 8.5l3 3 7-7"/></svg></span> Show this on start</span></div></div></div></div></div></div></div></main>
+</body>
+</html>
