@@ -29,3 +29,13 @@ It's plain HTML and CSS with a little JS, served by GitHub Pages straight from `
 ## Previewing
 
 Any static file server pointed at the repo root works, for example `python3 -m http.server`, then open http://localhost:8000.
+
+## Checking
+
+`tools/check.sh` serves the repo at the root and under `/eguiana-web/` and walks every page and board in Chromium: dead links and 404s, text contrast in both themes, the focus ring on the header and footer, horizontal overflow at 390 px, svg content against its viewBox (hidden svgs included, measured from a visible copy), the header and footer logos against any parent that clips, and the logo PNGs against the aspect of their svg. It exits 1 on any failure and writes `out/report.json` plus screenshots under `out/`. I run it through the depot from the repo root:
+
+```sh
+busfactory depot run --profile pw --parcel 'out/**' -- sh tools/check.sh
+```
+
+What it doesn't cover: parent clipping only for the header and footer logos (the boards clip on purpose, like the iguana bleeding off the social card), text drawn inside an svg, colours in images, and contrast of disabled controls, which it reports but doesn't fail.
