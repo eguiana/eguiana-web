@@ -1,4 +1,5 @@
 (function () {
+  var scriptSrc = document.currentScript && document.currentScript.src;
   var root = document.documentElement;
   var media = window.matchMedia('(prefers-color-scheme: dark)');
   function current() {
@@ -46,7 +47,7 @@
   var data = null;
   function load() {
     if (data) return Promise.resolve(data);
-    return fetch('/assets/icons/icons.json').then(function (r) { return r.json(); }).then(function (j) {
+    return fetch(new URL('../icons/icons.json', scriptSrc || location.href)).then(function (r) { return r.json(); }).then(function (j) {
       data = {};
       j.icons.forEach(function (i) { data[i.name] = i; });
       return data;

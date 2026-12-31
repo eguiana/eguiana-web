@@ -2,13 +2,11 @@ Eguiana icons
 
 Every icon in this folder was drawn for Eguiana. None of them is copied from or traced over another icon set.
 
-Copyright (c) 2026 the Eguiana project
+Copyright (c) 2026 eguiana contributors
 
-You may use, copy, modify and distribute them under either of
+The icon set is released under MIT or Apache-2.0, at your option:
 
-  MIT License (https://opensource.org/license/mit)
-  Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+  LICENSE-MIT     the MIT License
+  LICENSE-APACHE  the Apache License, Version 2.0
 
-at your option, the same terms as egui.
-
-The Eguiana logo, mark and wordmark are not covered by this license. See /brand/ for how to use them.
+The Eguiana logo, mark and wordmark are not covered by this license. See the brand kit page for how to use them.
