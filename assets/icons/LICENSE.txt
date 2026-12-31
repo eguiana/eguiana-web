@@ -2,7 +2,7 @@ Eguiana icons
 
 Every icon in this folder was drawn for Eguiana. None of them is copied from or traced over another icon set.
 
-Copyright (c) 2026 eguiana contributors
+Copyright (c) 2026 the Eguiana contributors
 
 The icon set is released under MIT or Apache-2.0, at your option:
 
