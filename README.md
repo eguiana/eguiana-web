@@ -5,12 +5,12 @@ The project site for Eguiana, a bridge from Claude Design to egui components wit
 The headline is the design bridge. You draw a component in Claude Design, Eguiana measures the canvas into a spec, you write the egui widget against that spec, and parity measures the egui render back against the design, in numbers. The site's bridge page (`bridge/`) walks the loop with the real commands:
 
 ```sh
-sb kit <packages> --project <project> --out <work>/kit
-sb design unpack <export> --out <work>/unpacked --project <project> --json
-sb design ingest <canvas> --out <work>/design --project <project> --registry <registry> --json
-sb design export <work>/design --tokens <tokens> --out <work>/design --project <project> --json
-sb design status <packages> --design <work>/design --project <project> --text --out <work>/status.txt
-sb check <packages> --project <project> --design <work>/design --out <work>/check.json
+eg kit <packages> --project <project> --out <work>/kit
+eg design unpack <export> --out <work>/unpacked --project <project> --json
+eg design ingest <canvas> --out <work>/design --project <project> --registry <registry> --json
+eg design export <work>/design --tokens <tokens> --out <work>/design --project <project> --json
+eg design status <packages> --design <work>/design --project <project> --text --out <work>/status.txt
+eg check <packages> --project <project> --design <work>/design --out <work>/check.json
 ```
 
 The first real design through it is an icon set drawn in Claude Design: 88 icons, 550 instances in two themes at five sizes, a mean SSIM of 0.9956 against the design and no findings. The bridge page also says what isn't proved yet, so read that part too.

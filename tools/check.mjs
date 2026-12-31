@@ -28,6 +28,19 @@ const bases = { root: 'http://127.0.0.1:8201', prefix: 'http://127.0.0.1:8202/eg
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });
 const jobs = JSON.parse(fs.readFileSync(jobsFile, 'utf8'));
 const report = [];
+{
+  const files = [];
+  const walk = (dir) => { for (const d of fs.readdirSync(path.join(root, dir), { withFileTypes: true })) { if (d.name.startsWith('.') || d.name === 'out' || d.name === 'node_modules') continue; const rel = path.join(dir, d.name); if (d.isDirectory()) walk(rel); else if (/\.(html|md)$/.test(d.name)) files.push(rel); } };
+  walk('.');
+  const stale = [[/(?<![\w-])sb(?![\w-])/g, 'old command sb'], [/\bContract 16\b/gi, 'old contract 16']];
+  const bad = [];
+  for (const f of files) {
+    const text = fs.readFileSync(path.join(root, f), 'utf8').replace(/<[^>]*>/g, ' ');
+    for (const [re, label] of stale) for (const m of text.matchAll(re)) bad.push(f + ' ' + label + ': ' + text.slice(Math.max(0, m.index - 20), m.index + 30).replace(/\s+/g, ' '));
+  }
+  report.push({ job: 'old-command', url: '', mode: 'files', scheme: '', files: files.length, bad });
+  console.log('job old-command', bad.length ? 'BAD ' + bad.length : 'ok', 'files ' + files.length);
+}
 for (const j of jobs) {
   const base = bases[j.mode || 'root'];
   const origin = new URL(base).origin;
