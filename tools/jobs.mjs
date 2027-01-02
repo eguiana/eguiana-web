@@ -9,6 +9,8 @@ const pngPairs = list('assets/brand/logo/png', /\.png$/).map((p) => ['/' + p, '/
 const missing = ['/nope/deep/x', '/missing', '/brand/nope/x'];
 const name = (u) => (u === '/' ? 'home' : u.replace(/\//g, ''));
 const jobs = [];
+const ring = (scheme) => ({ color: scheme === 'light' ? 'rgb(0, 122, 127)' : 'rgb(213, 250, 25)', width: 2, minContrast: 3 });
+for (const u of pages) for (const width of [1440, 390]) jobs.push({ id: 'scrollers-' + width + '-' + u, url: u, width, height: 900, scrollers: true });
 for (const mode of ['root', 'prefix']) {
   for (const u of [...pages, ...boards]) jobs.push({ id: 'links-' + mode + '-' + u, url: u, mode, links: true, imgRatio: mode === 'root' });
   for (const u of missing) jobs.push({ id: 'links-' + mode + '-' + u, url: u, mode, links: true, expect404: true });
@@ -25,11 +27,11 @@ for (const scheme of ['light', 'dark']) {
     jobs.push({ id: 'shot-' + n + '-d-' + scheme, url: u, scheme, full: true, noOverflowX: true, width: 1440, height: 900, shot: 'out/site/' + n + '-desktop-' + scheme + '.png', expect404: u === '/missing' });
     jobs.push({ id: 'shot-' + n + '-m-' + scheme, url: u, scheme, full: true, noOverflowX: true, width: 390, height: 844, shot: 'out/site/' + n + '-mobile-' + scheme + '.png', expect404: u === '/missing' });
   }
-  jobs.push({ id: 'focus-head-1440-' + scheme, url: '/', scheme, width: 1440, height: 900, tabTo: '.nav a[href="./docs/"]', shot: 'out/focus/header-1440-' + scheme + '.png', clip: { x: 0, y: 0, width: 1440, height: 90 } });
-  jobs.push({ id: 'focus-head-390-' + scheme, url: '/bridge/', scheme, width: 390, height: 844, tabTo: '.nav a[href="../bridge/"]', shot: 'out/focus/header-390-' + scheme + '.png', clip: { x: 0, y: 0, width: 390, height: 130 } });
-  jobs.push({ id: 'focus-head-zoom-' + scheme, url: '/', scheme, width: 720, height: 900, scale: 2, tabTo: '.nav a[href="./bridge/"]', shot: 'out/focus/header-zoom200-' + scheme + '.png', clip: { x: 0, y: 0, width: 720, height: 130 } });
-  jobs.push({ id: 'focus-foot-1440-' + scheme, url: '/bridge/', scheme, width: 1440, height: 900, tabTo: '.site-f a[href="../icons/"]', shot: 'out/focus/footer-1440-' + scheme + '.png', selector: '.site-f' });
-  jobs.push({ id: 'focus-foot-390-' + scheme, url: '/bridge/', scheme, width: 390, height: 844, tabTo: '.site-f a[href="../brand/"]', shot: 'out/focus/footer-390-' + scheme + '.png', selector: '.site-f' });
-  jobs.push({ id: 'focus-foot-404-' + scheme, url: '/missing', scheme, width: 390, height: 844, tabTo: '.site-f a[href="icons/"]', shot: 'out/focus/footer-404-390-' + scheme + '.png', selector: '.site-f', expect404: true });
+  jobs.push({ id: 'focus-head-1440-' + scheme, url: '/', scheme, width: 1440, height: 900, ring: ring(scheme), tabTo: '.nav a[href="./docs/"]', shot: 'out/focus/header-1440-' + scheme + '.png', clip: { x: 0, y: 0, width: 1440, height: 90 } });
+  jobs.push({ id: 'focus-head-390-' + scheme, url: '/bridge/', scheme, width: 390, height: 844, ring: ring(scheme), tabTo: '.nav a[href="../bridge/"]', shot: 'out/focus/header-390-' + scheme + '.png', clip: { x: 0, y: 0, width: 390, height: 130 } });
+  jobs.push({ id: 'focus-head-zoom-' + scheme, url: '/', scheme, width: 720, height: 900, scale: 2, ring: ring(scheme), tabTo: '.nav a[href="./bridge/"]', shot: 'out/focus/header-zoom200-' + scheme + '.png', clip: { x: 0, y: 0, width: 720, height: 130 } });
+  jobs.push({ id: 'focus-foot-1440-' + scheme, url: '/bridge/', scheme, width: 1440, height: 900, ring: ring(scheme), tabTo: '.site-f a[href="../icons/"]', shot: 'out/focus/footer-1440-' + scheme + '.png', selector: '.site-f' });
+  jobs.push({ id: 'focus-foot-390-' + scheme, url: '/bridge/', scheme, width: 390, height: 844, ring: ring(scheme), tabTo: '.site-f a[href="../brand/"]', shot: 'out/focus/footer-390-' + scheme + '.png', selector: '.site-f' });
+  jobs.push({ id: 'focus-foot-404-' + scheme, url: '/missing', scheme, width: 390, height: 844, ring: ring(scheme), tabTo: '.site-f a[href="icons/"]', shot: 'out/focus/footer-404-390-' + scheme + '.png', selector: '.site-f', expect404: true });
 }
 process.stdout.write(JSON.stringify(jobs));
