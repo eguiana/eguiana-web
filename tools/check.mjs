@@ -191,7 +191,36 @@ for (const j of jobs) {
       let ok = false;
       for (let i = 0; i < 120; i++) { await page.keyboard.press('Tab'); ok = await page.evaluate((s) => document.activeElement && document.activeElement.matches(s), j.tabTo); if (ok) break; }
       entry.tabbed = ok;
-      entry.focusOutline = await page.evaluate(() => { const a = document.activeElement; const cs = getComputedStyle(a); const r = a.getBoundingClientRect(); return { outline: cs.outlineStyle + ' ' + cs.outlineWidth + ' ' + cs.outlineColor + ' off ' + cs.outlineOffset, rect: [r.x, r.y, r.width, r.height].map(Math.round) }; });
+      entry.focusOutline = await page.evaluate(() => {
+        const a = document.activeElement;
+        const cs = getComputedStyle(a);
+        const r = a.getBoundingClientRect();
+        const parse = (s) => { const m = s.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; };
+        const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+        let bg = [255, 255, 255];
+        for (let e = a.parentElement; e; e = e.parentElement) { const c = parse(getComputedStyle(e).backgroundColor); if (c && c[3] >= 1) { bg = c; break; } }
+        const ring = parse(cs.outlineColor) || [0, 0, 0, 0];
+        const L1 = lum(ring), L2 = lum(bg);
+        return { style: cs.outlineStyle, width: parseFloat(cs.outlineWidth), color: cs.outlineColor, offset: cs.outlineOffset, contrast: Math.round(((Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05)) * 100) / 100, outline: cs.outlineStyle + ' ' + cs.outlineWidth + ' ' + cs.outlineColor + ' off ' + cs.outlineOffset, rect: [r.x, r.y, r.width, r.height].map(Math.round) };
+      });
+      if (!ok) bad.push('focus-not-reached ' + j.tabTo);
+      if (j.ring) {
+        const f = entry.focusOutline;
+        if (f.style === 'none' || f.style === 'hidden') bad.push('focus-ring-missing ' + j.tabTo + ' outline ' + f.outline);
+        else {
+          if (f.width < j.ring.width) bad.push('focus-ring-thin ' + j.tabTo + ' ' + f.width + 'px < ' + j.ring.width + 'px');
+          if (f.color !== j.ring.color) bad.push('focus-ring-colour ' + j.tabTo + ' ' + f.color + ' expected ' + j.ring.color);
+          if (f.contrast < j.ring.minContrast) bad.push('focus-ring-contrast ' + j.tabTo + ' ' + f.contrast + ' < ' + j.ring.minContrast);
+        }
+      }
+    }
+    if (j.scrollers) {
+      entry.scrollers = await page.evaluate(() => [...document.body.querySelectorAll('*')].filter((e) => ['auto', 'scroll'].includes(getComputedStyle(e).overflowX) && e.getClientRects().length).map((e) => {
+        const ref = e.getAttribute('aria-labelledby');
+        const named = !!((e.getAttribute('aria-label') || '').trim() || (ref && ref.split(/\s+/).some((id) => document.getElementById(id) && document.getElementById(id).textContent.trim())));
+        return { el: e.tagName.toLowerCase() + '.' + String(e.className).split(' ')[0], focusable: e.tabIndex >= 0, named };
+      }));
+      for (const s of entry.scrollers) if (!s.focusable || !s.named) bad.push('scroller-not-keyboard-reachable ' + s.el + (s.focusable ? '' : ' no tabindex') + (s.named ? '' : ' no accessible label'));
     }
     if (j.shot) {
       fs.mkdirSync(path.dirname(j.shot), { recursive: true });
@@ -202,6 +231,7 @@ for (const j of jobs) {
   } catch (e) { bad.push('error ' + String(e).slice(0, 200)); }
   entry.bad = bad;
   report.push(entry);
+  for (const b of bad) console.log('  ' + b);
   console.log('job', j.id, bad.length ? 'BAD ' + bad.length : 'ok', entry.contrast ? 'contrast ' + entry.contrast.checked + ' min ' + entry.contrast.min + ' fails ' + entry.contrast.fails.length : '');
   await ctx.close();
 }
