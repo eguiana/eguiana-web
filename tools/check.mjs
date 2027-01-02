@@ -218,9 +218,13 @@ for (const j of jobs) {
       entry.scrollers = await page.evaluate(() => [...document.body.querySelectorAll('*')].filter((e) => ['auto', 'scroll'].includes(getComputedStyle(e).overflowX) && e.getClientRects().length).map((e) => {
         const ref = e.getAttribute('aria-labelledby');
         const named = !!((e.getAttribute('aria-label') || '').trim() || (ref && ref.split(/\s+/).some((id) => document.getElementById(id) && document.getElementById(id).textContent.trim())));
-        return { el: e.tagName.toLowerCase() + '.' + String(e.className).split(' ')[0], focusable: e.tabIndex >= 0, named };
+        return { el: e.tagName.toLowerCase() + '.' + String(e.className).split(' ')[0], focusable: e.tabIndex >= 0, named, role: e.getAttribute('role') || '', label: (e.getAttribute('aria-label') || '').trim() };
       }));
       for (const s of entry.scrollers) if (!s.focusable || !s.named) bad.push('scroller-not-keyboard-reachable ' + s.el + (s.focusable ? '' : ' no tabindex') + (s.named ? '' : ' no accessible label'));
+      for (const s of entry.scrollers) if (s.label && !['region', 'group', 'article', 'form', 'navigation', 'complementary', 'main', 'search', 'banner', 'contentinfo', 'list', 'table', 'figure', 'img', 'document', 'application'].includes(s.role)) bad.push('scroller-label-on-role-less-element ' + s.el + ' "' + s.label + '"');
+      const seenLabels = {};
+      for (const s of entry.scrollers) if (s.label) seenLabels[s.label] = (seenLabels[s.label] || 0) + 1;
+      for (const [l, n] of Object.entries(seenLabels)) if (n > 1) bad.push('scroller-duplicate-label "' + l + '" x' + n);
     }
     if (j.shot) {
       fs.mkdirSync(path.dirname(j.shot), { recursive: true });
